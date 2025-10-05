@@ -1,0 +1,212 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #181825;
+    color: #e0e6f7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Changed to flex-start */
+    padding-top: 50px;
+    min-height: 100vh;
+}
+
+.container {
+    background: linear-gradient(135deg, #23243a 0%, #2d2e4a 100%);
+    width: 600px; /* Increased width */
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(40, 30, 60, 0.4);
+}
+
+h1 {
+    text-align: center;
+    color: #b6baff;
+    text-shadow: 0 2px 8px #23243a;
+}
+
+.input-area {
+    display: flex;
+    margin-bottom: 20px;
+    gap: 5px; /* Add gap between items */
+}
+
+#taskInput {
+    flex-grow: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #44446a;
+    border-radius: 4px;
+    background: #23243a;
+    color: #e0e6f7;
+}
+
+#dateInput {
+    padding: 8px;
+    background: #23243a;
+    color: #e0e6f7;
+    border: 1px solid #44446a;
+    border-radius: 4px;
+    color-scheme: dark; /* Improves date picker appearance in dark mode */
+}
+
+#addButton {
+    padding: 10px 15px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #6c63ff 0%, #b6baff 100%);
+    color: #23243a;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #23243a33;
+    transition: background 0.2s;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+#addButton:hover {
+    background: linear-gradient(135deg, #b6baff 0%, #6c63ff 100%);
+}
+
+.filter-search-area {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+#searchInput {
+    flex-grow: 1;
+    padding: 8px;
+    font-size: 14px;
+    background: #23243a;
+    color: #e0e6f7;
+    border: 1px solid #44446a;
+    border-radius: 4px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.filter-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #44446a;
+    background-color: transparent;
+    color: #b6baff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #44446a;
+}
+
+.filter-btn.active {
+    background-color: #6c63ff;
+    color: #fff;
+    border-color: #6c63ff;
+}
+
+#taskList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping for smaller screens */
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #35355a;
+    background: rgba(44, 45, 74, 0.7);
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.task-content {
+    flex-grow: 1;
+}
+
+.task-item span {
+    font-size: 18px;
+    display: block; /* Make span a block element */
+}
+
+.task-due-date {
+    font-size: 12px;
+    color: #9fa8da;
+    margin-top: 4px;
+}
+
+.task-due-date.overdue {
+    color: #ff6c6c;
+    font-weight: bold;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #7c7cb2;
+    text-shadow: 0 1px 4px #23243a;
+}
+
+.task-actions {
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.task-actions button {
+    margin-left: 5px;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    box-shadow: 0 1px 4px #23243a33;
+    transition: background 0.2s;
+}
+
+.approve-btn { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: #23243a; }
+.edit-btn { background: linear-gradient(135deg, #ffb86c 0%, #ffc6ff 100%); color: #23243a; }
+.delete-btn { background: linear-gradient(135deg, #ff6c6c 0%, #b86cff 100%); color: #fff; }
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: linear-gradient(135deg, rgba(44,45,74,0.8) 0%, rgba(108,99,255,0.3) 100%);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #23243a 0%, #2d2e4a 100%);
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #44446a;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 12px;
+    color: #e0e6f7;
+    box-shadow: 0 4px 16px #23243a99;
+}
+
+.modal-content input {
+    width: 95%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #23243a;
+    color: #e0e6f7;
+    border: 1px solid #44446a;
+    border-radius: 6px;
+}
+
+.modal-content input[type="date"] {
+    color-scheme: dark;
+}
