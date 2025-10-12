@@ -35,7 +35,24 @@ let currentFilter = 'all'; // 'all', 'active', 'completed'
 
 // === DATA LOGIC ===
 
-// Add Task
+// 1. Enable anonymous auth and get current user
+firebase.auth().signInAnonymously();
+
+let currentUser = null;
+firebase.auth().onAuthStateChanged(user => {
+    currentUser = user;
+    if (user) {
+        listenForTasks();
+    }
+});
+
+// 2. Helper to get user's tasks ref
+function userTasksRef() {
+    if (!currentUser) return null;
+    return db.ref("tasks/" + currentUser.uid);
+}
+
+// Add Task (update to use userTasksRef)
 addButton.addEventListener("click", () => {
     const text = taskInput.value.trim();
     const dueDate = dateInput.value;
@@ -43,27 +60,36 @@ addButton.addEventListener("click", () => {
         alert("Task must be at least 3 characters long.");
         return;
     }
-    if (text) {
-        const newTaskRef = db.ref("tasks").push();
+    if (text && currentUser) {
+        const newTaskRef = userTasksRef().push();
         newTaskRef.set({ 
             text: text, 
             completed: false,
-            dueDate: dueDate || null // Store dueDate, or null if not provided
+            dueDate: dueDate || null
         });
         taskInput.value = "";
         dateInput.value = "";
     }
 });
 
-// Listen for changes from Firebase
-db.ref("tasks").on("value", (snapshot) => {
-    allTasks = []; // Reset local cache
-    snapshot.forEach(child => {
-        allTasks.push({ key: child.key, ...child.val() });
+// 4. Listen for changes (per user)
+function listenForTasks() {
+    userTasksRef().on("value", (snapshot) => {
+        allTasks = [];
+        snapshot.forEach(child => {
+            allTasks.push({ key: child.key, ...child.val() });
+        });
+        refreshTaskList();
     });
-    refreshTaskList(); // Re-render the list with current filters
-});
+}
 
+// 5. Update, remove, complete, edit (use userTasksRef)
+function updateTask(taskId, data) {
+    userTasksRef().child(taskId).update(data);
+}
+function removeTask(taskId) {
+    userTasksRef().child(taskId).remove();
+}
 
 // === DISPLAY LOGIC ===
 
@@ -160,7 +186,7 @@ function createTaskElement(task) {
     const approveBtn = document.createElement("button");
     approveBtn.textContent = task.completed ? "Làm lại" : "Hoàn thành";
     approveBtn.className = "approve-btn";
-    approveBtn.onclick = () => db.ref("tasks/" + task.key).update({ completed: !task.completed });
+    approveBtn.onclick = () => updateTask(task.key, { completed: !task.completed });
 
     const editBtn = document.createElement("button");
     editBtn.textContent = "Sửa";
@@ -170,7 +196,7 @@ function createTaskElement(task) {
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Xóa";
     deleteBtn.className = "delete-btn";
-    deleteBtn.onclick = () => db.ref("tasks/" + task.key).remove();
+    deleteBtn.onclick = () => removeTask(task.key);
 
     actions.appendChild(approveBtn);
     actions.appendChild(editBtn);
@@ -221,11 +247,8 @@ function openEditModal(taskId, text, dueDate) {
 saveButton.onclick = function() {
     const newText = editInput.value.trim();
     const newDueDate = editDateInput.value;
-    if (editingTaskId && newText) {
-        db.ref("tasks/" + editingTaskId).update({ 
-            text: newText,
-            dueDate: newDueDate || null
-        });
+    if (editingTaskId && newText && currentUser) {
+        updateTask(editingTaskId, { text: newText, dueDate: newDueDate || null });
         closeModal();
     }
 };

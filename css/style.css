@@ -4,14 +4,14 @@ body {
     color: #e0e6f7;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Changed to flex-start */
+    align-items: flex-start;
     padding-top: 50px;
     min-height: 100vh;
 }
 
 .container {
     background: linear-gradient(135deg, #23243a 0%, #2d2e4a 100%);
-    width: 600px; /* Increased width */
+    width: 600px;
     max-width: 90%;
     padding: 25px;
     border-radius: 16px;
@@ -27,7 +27,8 @@ h1 {
 .input-area {
     display: flex;
     margin-bottom: 20px;
-    gap: 5px; /* Add gap between items */
+    gap: 5px;
+    flex-wrap: wrap;
 }
 
 #taskInput {
@@ -38,6 +39,7 @@ h1 {
     border-radius: 4px;
     background: #23243a;
     color: #e0e6f7;
+    min-width: 0;
 }
 
 #dateInput {
@@ -46,7 +48,8 @@ h1 {
     color: #e0e6f7;
     border: 1px solid #44446a;
     border-radius: 4px;
-    color-scheme: dark; /* Improves date picker appearance in dark mode */
+    color-scheme: dark;
+    min-width: 120px;
 }
 
 #addButton {
@@ -59,7 +62,7 @@ h1 {
     cursor: pointer;
     box-shadow: 0 2px 8px #23243a33;
     transition: background 0.2s;
-    white-space: nowrap; /* Prevent text wrapping */
+    white-space: nowrap;
 }
 
 #addButton:hover {
@@ -71,6 +74,7 @@ h1 {
     justify-content: space-between;
     margin-bottom: 20px;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 #searchInput {
@@ -81,11 +85,13 @@ h1 {
     color: #e0e6f7;
     border: 1px solid #44446a;
     border-radius: 4px;
+    min-width: 0;
 }
 
 .filter-buttons {
     display: flex;
     gap: 5px;
+    flex-wrap: wrap;
 }
 
 .filter-btn {
@@ -117,7 +123,7 @@ h1 {
 
 .task-item {
     display: flex;
-    flex-wrap: wrap; /* Allow wrapping for smaller screens */
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding: 12px;
@@ -125,15 +131,18 @@ h1 {
     background: rgba(44, 45, 74, 0.7);
     border-radius: 6px;
     margin-bottom: 8px;
+    gap: 10px;
 }
 
 .task-content {
     flex-grow: 1;
+    min-width: 0;
 }
 
 .task-item span {
     font-size: 18px;
-    display: block; /* Make span a block element */
+    display: block;
+    word-break: break-word;
 }
 
 .task-due-date {
@@ -156,10 +165,12 @@ h1 {
 .task-actions {
     margin-left: 10px;
     white-space: nowrap;
+    display: flex;
+    gap: 5px;
 }
 
 .task-actions button {
-    margin-left: 5px;
+    margin-left: 0;
     padding: 5px 8px;
     border: none;
     border-radius: 4px;
@@ -209,4 +220,65 @@ h1 {
 
 .modal-content input[type="date"] {
     color-scheme: dark;
+}
+
+/* Responsive Styles */
+@media (max-width: 700px) {
+    .container {
+        width: 98%;
+        max-width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+    }
+    .modal-content {
+        width: 96%;
+        max-width: 98vw;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding-top: 20px;
+    }
+    .container {
+        padding: 6px;
+        border-radius: 6px;
+    }
+    .input-area,
+    .filter-search-area {
+        flex-direction: column;
+        gap: 8px;
+    }
+    #addButton {
+        width: 100%;
+        font-size: 15px;
+    }
+    #taskInput,
+    #dateInput,
+    #searchInput {
+        width: 100%;
+        min-width: 0;
+        font-size: 15px;
+    }
+    .filter-buttons {
+        width: 100%;
+        gap: 5px;
+        justify-content: flex-start;
+    }
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 8px;
+    }
+    .task-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+    .modal-content input {
+        width: 100%;
+    }
 }
